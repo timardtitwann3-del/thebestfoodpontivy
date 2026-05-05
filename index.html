@@ -1,0 +1,438 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>The Best Food — Snack & Restauration Rapide à Pontivy</title>
+<link href="https://fonts.googleapis.com/css2?family=Bebas+Neue&family=Manrope:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+<style>
+  *, *::before, *::after { margin: 0; padding: 0; box-sizing: border-box; }
+  :root {
+    --black: #0F0F0F;
+    --white: #F9F6F0;
+    --red: #D42B2B;
+    --red-dark: #A01F1F;
+    --yellow: #F5C518;
+    --gray: #1E1E1E;
+    --muted: #888;
+    --border: rgba(255,255,255,0.08);
+  }
+  html { scroll-behavior: smooth; }
+  body { font-family: 'Manrope', sans-serif; background: var(--black); color: var(--white); overflow-x: hidden; }
+
+  nav {
+    position: fixed; top: 0; left: 0; right: 0; z-index: 100;
+    display: flex; align-items: center; justify-content: space-between;
+    padding: 1.2rem 3rem;
+    background: rgba(15,15,15,0.96); backdrop-filter: blur(10px);
+    border-bottom: 1px solid var(--border);
+  }
+  .nav-logo { font-family: 'Bebas Neue', sans-serif; font-size: 1.6rem; letter-spacing: 0.08em; }
+  .nav-logo span { color: var(--red); }
+  .nav-links { display: flex; gap: 2rem; list-style: none; }
+  .nav-links a { text-decoration: none; color: var(--muted); font-size: 0.78rem; letter-spacing: 0.1em; text-transform: uppercase; font-weight: 500; transition: color 0.2s; }
+  .nav-links a:hover { color: var(--yellow); }
+  .nav-cta { background: var(--red); color: var(--white); padding: 0.6rem 1.4rem; border: none; cursor: pointer; font-family: 'Manrope', sans-serif; font-size: 0.78rem; letter-spacing: 0.1em; text-transform: uppercase; font-weight: 600; transition: background 0.2s; text-decoration: none; }
+  .nav-cta:hover { background: var(--red-dark); }
+
+  .hero { min-height: 100vh; display: flex; flex-direction: column; justify-content: center; padding: 100px 5rem 4rem; position: relative; overflow: hidden; }
+  .hero-bg { position: absolute; inset: 0; z-index: 0; background: radial-gradient(ellipse at 70% 50%, rgba(212,43,43,0.15) 0%, transparent 60%), radial-gradient(ellipse at 20% 80%, rgba(245,197,24,0.05) 0%, transparent 50%); }
+  .hero-grid { position: absolute; inset: 0; z-index: 0; background-image: linear-gradient(rgba(255,255,255,0.02) 1px, transparent 1px), linear-gradient(90deg, rgba(255,255,255,0.02) 1px, transparent 1px); background-size: 60px 60px; }
+  .hero-content { position: relative; z-index: 1; max-width: 700px; }
+  .hero-badge { display: inline-flex; align-items: center; gap: 0.6rem; background: rgba(245,197,24,0.1); border: 1px solid rgba(245,197,24,0.25); padding: 0.4rem 1rem; margin-bottom: 2rem; font-size: 0.75rem; letter-spacing: 0.1em; text-transform: uppercase; color: var(--yellow); font-weight: 600; }
+  .badge-dot { width: 6px; height: 6px; background: var(--yellow); border-radius: 50%; animation: blink 1.5s ease-in-out infinite; }
+  @keyframes blink { 0%,100%{opacity:1} 50%{opacity:0.3} }
+  .hero-title { font-family: 'Bebas Neue', sans-serif; font-size: clamp(4rem, 10vw, 8rem); line-height: 0.95; letter-spacing: 0.03em; margin-bottom: 1.5rem; }
+  .hero-title .accent { color: var(--red); }
+  .hero-title .outline { -webkit-text-stroke: 2px var(--white); color: transparent; }
+  .hero-desc { font-size: 1rem; line-height: 1.8; color: var(--muted); max-width: 480px; margin-bottom: 2.5rem; font-weight: 400; }
+  .hero-actions { display: flex; align-items: center; gap: 1.5rem; flex-wrap: wrap; margin-bottom: 3.5rem; }
+  .btn-primary { background: var(--red); color: var(--white); padding: 1rem 2.4rem; border: none; cursor: pointer; font-family: 'Manrope', sans-serif; font-size: 0.82rem; letter-spacing: 0.12em; text-transform: uppercase; font-weight: 700; transition: all 0.2s; text-decoration: none; display: inline-block; }
+  .btn-primary:hover { background: var(--red-dark); transform: translateY(-2px); }
+  .btn-outline { background: transparent; color: var(--white); padding: 1rem 2.4rem; border: 1px solid rgba(255,255,255,0.2); font-family: 'Manrope', sans-serif; font-size: 0.82rem; letter-spacing: 0.12em; text-transform: uppercase; font-weight: 600; transition: all 0.2s; text-decoration: none; display: inline-block; }
+  .btn-outline:hover { border-color: var(--yellow); color: var(--yellow); }
+  .hero-stats { display: flex; gap: 3rem; padding-top: 2.5rem; border-top: 1px solid var(--border); }
+  .stat-num { font-family: 'Bebas Neue', sans-serif; font-size: 2.4rem; letter-spacing: 0.05em; }
+  .stat-num .star { color: var(--yellow); }
+  .stat-label { font-size: 0.7rem; color: var(--muted); letter-spacing: 0.08em; text-transform: uppercase; margin-top: 0.2rem; }
+
+  .ticker { background: var(--red); padding: 0.7rem 0; overflow: hidden; }
+  .ticker-inner { display: flex; gap: 3rem; animation: scroll 22s linear infinite; white-space: nowrap; }
+  .ticker-item { font-family: 'Bebas Neue', sans-serif; font-size: 1rem; letter-spacing: 0.15em; color: var(--white); flex-shrink: 0; }
+  @keyframes scroll { from { transform: translateX(0); } to { transform: translateX(-50%); } }
+
+  section { padding: 6rem 0; }
+  .container { max-width: 1200px; margin: 0 auto; padding: 0 3rem; }
+  .section-label { font-size: 0.68rem; letter-spacing: 0.2em; text-transform: uppercase; color: var(--red); font-weight: 600; margin-bottom: 0.8rem; display: flex; align-items: center; gap: 0.8rem; }
+  .section-label::before { content: ''; display: block; width: 24px; height: 2px; background: var(--red); }
+  .section-title { font-family: 'Bebas Neue', sans-serif; font-size: clamp(2.5rem, 5vw, 4rem); letter-spacing: 0.04em; line-height: 1.05; }
+
+  .specialties { background: var(--gray); }
+  .spec-intro { max-width: 560px; margin-bottom: 3.5rem; }
+  .spec-intro p { color: var(--muted); font-size: 0.93rem; line-height: 1.8; margin-top: 1rem; }
+  .spec-grid { display: grid; grid-template-columns: repeat(4, 1fr); gap: 1px; background: rgba(255,255,255,0.05); }
+  .spec-card { background: var(--gray); padding: 2.5rem 2rem; transition: background 0.2s; }
+  .spec-card:hover { background: #2a2a2a; }
+  .spec-icon { font-size: 2rem; margin-bottom: 1.2rem; }
+  .spec-name { font-family: 'Bebas Neue', sans-serif; font-size: 1.5rem; letter-spacing: 0.05em; margin-bottom: 0.5rem; }
+  .spec-desc { font-size: 0.8rem; color: var(--muted); line-height: 1.7; }
+  .spec-tag { display: inline-block; margin-top: 1.2rem; font-size: 0.62rem; letter-spacing: 0.12em; text-transform: uppercase; color: var(--yellow); font-weight: 600; border-bottom: 1px solid var(--yellow); padding-bottom: 2px; }
+
+  .menu-section { background: var(--black); }
+  .menu-header { display: flex; justify-content: space-between; align-items: flex-end; margin-bottom: 3rem; flex-wrap: wrap; gap: 1.5rem; }
+  .menu-tabs { display: flex; }
+  .tab { padding: 0.7rem 1.5rem; border: 1px solid var(--border); background: none; cursor: pointer; font-family: 'Manrope', sans-serif; font-size: 0.73rem; letter-spacing: 0.1em; text-transform: uppercase; font-weight: 600; color: var(--muted); border-right: none; transition: all 0.2s; }
+  .tab:last-child { border-right: 1px solid var(--border); }
+  .tab.active { background: var(--red); color: var(--white); border-color: var(--red); }
+  .tab:hover:not(.active) { color: var(--white); }
+  .menu-panel { display: none; }
+  .menu-panel.active { display: grid; grid-template-columns: repeat(3, 1fr); gap: 1px; background: rgba(255,255,255,0.05); }
+  .menu-item { background: var(--black); padding: 2rem; transition: background 0.2s; }
+  .menu-item:hover { background: var(--gray); }
+  .mbadge { display: inline-block; font-size: 0.6rem; letter-spacing: 0.15em; text-transform: uppercase; font-weight: 700; padding: 0.2rem 0.6rem; margin-bottom: 1rem; background: rgba(212,43,43,0.12); color: var(--red); border: 1px solid rgba(212,43,43,0.25); }
+  .mbadge.pop { background: rgba(245,197,24,0.1); color: var(--yellow); border-color: rgba(245,197,24,0.25); }
+  .menu-name { font-family: 'Bebas Neue', sans-serif; font-size: 1.4rem; letter-spacing: 0.05em; margin-bottom: 0.5rem; }
+  .menu-desc { font-size: 0.8rem; color: var(--muted); line-height: 1.7; }
+  .menu-footer { display: flex; justify-content: space-between; align-items: center; margin-top: 1.5rem; padding-top: 1.2rem; border-top: 1px solid var(--border); }
+  .menu-price { font-family: 'Bebas Neue', sans-serif; font-size: 1.6rem; letter-spacing: 0.05em; color: var(--yellow); }
+  .menu-note { font-size: 0.7rem; color: var(--muted); }
+
+  .reviews { background: var(--gray); }
+  .reviews-header { display: flex; justify-content: space-between; align-items: flex-end; margin-bottom: 3rem; flex-wrap: wrap; gap: 2rem; }
+  .rating-block { text-align: right; }
+  .rating-num { font-family: 'Bebas Neue', sans-serif; font-size: 5rem; line-height: 1; color: var(--yellow); }
+  .rating-stars { color: var(--yellow); font-size: 1.1rem; }
+  .rating-sub { font-size: 0.75rem; color: var(--muted); margin-top: 0.2rem; }
+  .reviews-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 1px; background: rgba(255,255,255,0.05); }
+  .review-card { background: var(--gray); padding: 2rem; }
+  .review-top { display: flex; align-items: center; gap: 0.8rem; margin-bottom: 1rem; }
+  .avatar { width: 38px; height: 38px; border-radius: 50%; background: var(--red); display: flex; align-items: center; justify-content: center; font-size: 0.82rem; font-weight: 700; flex-shrink: 0; }
+  .avatar.yellow { background: var(--yellow); color: var(--black); }
+  .review-name { font-size: 0.87rem; font-weight: 600; }
+  .review-date { font-size: 0.7rem; color: var(--muted); margin-top: 0.1rem; }
+  .review-stars { color: var(--yellow); font-size: 0.8rem; margin-bottom: 0.8rem; }
+  .review-text { font-size: 0.8rem; color: rgba(249,246,240,0.6); line-height: 1.8; font-style: italic; }
+
+  .infos { background: var(--black); }
+  .infos-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 5rem; align-items: start; }
+  .info-block { margin-bottom: 2.5rem; }
+  .info-label { font-size: 0.65rem; letter-spacing: 0.15em; text-transform: uppercase; color: var(--red); font-weight: 600; margin-bottom: 1rem; }
+  .info-row { display: flex; justify-content: space-between; padding: 0.65rem 0; border-bottom: 1px solid var(--border); font-size: 0.83rem; }
+  .info-day { color: var(--muted); }
+  .info-time { color: var(--white); font-weight: 500; }
+  .info-time.closed { color: var(--red); }
+  .info-time.ok { color: var(--yellow); }
+  .contact-link { display: flex; align-items: center; gap: 0.8rem; text-decoration: none; color: var(--muted); font-size: 0.85rem; padding: 0.8rem 0; border-bottom: 1px solid var(--border); transition: color 0.2s; }
+  .contact-link:hover { color: var(--yellow); }
+  .map-box { background: var(--gray); padding: 3rem 2rem; display: flex; flex-direction: column; align-items: center; text-align: center; gap: 1rem; border: 1px solid var(--border); }
+  .map-icon { font-size: 3rem; }
+  .map-address { font-size: 0.9rem; font-weight: 600; line-height: 1.6; }
+  .map-sub { font-size: 0.75rem; color: var(--muted); }
+  .map-btn { display: inline-block; margin-top: 0.5rem; background: var(--red); color: var(--white); text-decoration: none; padding: 0.75rem 1.6rem; font-size: 0.78rem; font-weight: 600; letter-spacing: 0.1em; text-transform: uppercase; transition: background 0.2s; }
+  .map-btn:hover { background: var(--red-dark); }
+
+  footer { background: #080808; padding: 2.5rem 0 1.5rem; border-top: 1px solid var(--border); }
+  .footer-inner { display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 1.5rem; margin-bottom: 1.5rem; }
+  .footer-logo { font-family: 'Bebas Neue', sans-serif; font-size: 1.8rem; letter-spacing: 0.08em; }
+  .footer-logo span { color: var(--red); }
+  .footer-links { display: flex; gap: 2rem; list-style: none; flex-wrap: wrap; }
+  .footer-links a { text-decoration: none; color: var(--muted); font-size: 0.75rem; letter-spacing: 0.08em; text-transform: uppercase; transition: color 0.2s; }
+  .footer-links a:hover { color: var(--white); }
+  .footer-bottom { padding-top: 1.5rem; border-top: 1px solid var(--border); display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 1rem; font-size: 0.7rem; color: rgba(249,246,240,0.2); }
+
+  @keyframes fadeUp { from { opacity: 0; transform: translateY(24px); } to { opacity: 1; transform: translateY(0); } }
+  .hero-badge   { animation: fadeUp 0.5s ease both; }
+  .hero-title   { animation: fadeUp 0.6s 0.1s ease both; }
+  .hero-desc    { animation: fadeUp 0.6s 0.2s ease both; }
+  .hero-actions { animation: fadeUp 0.6s 0.3s ease both; }
+  .hero-stats   { animation: fadeUp 0.6s 0.4s ease both; }
+
+  @media (max-width: 900px) {
+    nav { padding: 1rem 1.5rem; }
+    .nav-links { display: none; }
+    .hero { padding: 100px 1.5rem 3rem; }
+    .spec-grid { grid-template-columns: 1fr 1fr; }
+    .menu-panel.active { grid-template-columns: 1fr 1fr; }
+    .reviews-grid { grid-template-columns: 1fr; }
+    .infos-grid { grid-template-columns: 1fr; }
+    .container { padding: 0 1.5rem; }
+    .reviews-header, .menu-header { flex-direction: column; align-items: flex-start; }
+    .rating-block { text-align: left; }
+  }
+  @media (max-width: 580px) {
+    .spec-grid, .menu-panel.active { grid-template-columns: 1fr; }
+  }
+</style>
+</head>
+<body>
+
+<nav>
+  <div class="nav-logo">The <span>Best</span> Food</div>
+  <ul class="nav-links">
+    <li><a href="#specialites">Spécialités</a></li>
+    <li><a href="#menu">Menu</a></li>
+    <li><a href="#avis">Avis</a></li>
+    <li><a href="#infos">Infos</a></li>
+  </ul>
+  <a href="tel:0297272271" class="nav-cta">📞 Appeler</a>
+</nav>
+
+<section class="hero">
+  <div class="hero-bg"></div>
+  <div class="hero-grid"></div>
+  <div class="hero-content">
+    <div class="hero-badge"><span class="badge-dot"></span> Ouvert dès 12h00 · 48 Rue du Gal de Gaulle, Pontivy</div>
+    <h1 class="hero-title">The <span class="accent">Best</span><br><span class="outline">Food</span></h1>
+    <p class="hero-desc">Tacos, kebabs, cheese naans, burgers et pizzas — tout préparé devant vous avec des produits frais. Le meilleur snack de Pontivy, c'est nous.</p>
+    <div class="hero-actions">
+      <a href="tel:0297272271" class="btn-primary">📞 02 97 27 22 71</a>
+      <a href="#menu" class="btn-outline">Voir le menu</a>
+    </div>
+    <div class="hero-stats">
+      <div><div class="stat-num"><span class="star">★</span> 4,4</div><div class="stat-label">Note Google</div></div>
+      <div><div class="stat-num">196</div><div class="stat-label">Avis clients</div></div>
+      <div><div class="stat-num">10–20€</div><div class="stat-label">Par personne</div></div>
+    </div>
+  </div>
+</section>
+
+<div class="ticker">
+  <div class="ticker-inner">
+    <span class="ticker-item">Tacos 🌮</span><span style="color:rgba(255,255,255,0.3);margin:0 0.5rem">·</span>
+    <span class="ticker-item">Kebab 🥙</span><span style="color:rgba(255,255,255,0.3);margin:0 0.5rem">·</span>
+    <span class="ticker-item">Cheese Naan 🫓</span><span style="color:rgba(255,255,255,0.3);margin:0 0.5rem">·</span>
+    <span class="ticker-item">Burger 🍔</span><span style="color:rgba(255,255,255,0.3);margin:0 0.5rem">·</span>
+    <span class="ticker-item">Pizza 🍕</span><span style="color:rgba(255,255,255,0.3);margin:0 0.5rem">·</span>
+    <span class="ticker-item">Frites Maison 🍟</span><span style="color:rgba(255,255,255,0.3);margin:0 0.5rem">·</span>
+    <span class="ticker-item">Drive & Livraison</span><span style="color:rgba(255,255,255,0.3);margin:0 0.5rem">·</span>
+    <span class="ticker-item">Tacos 🌮</span><span style="color:rgba(255,255,255,0.3);margin:0 0.5rem">·</span>
+    <span class="ticker-item">Kebab 🥙</span><span style="color:rgba(255,255,255,0.3);margin:0 0.5rem">·</span>
+    <span class="ticker-item">Cheese Naan 🫓</span><span style="color:rgba(255,255,255,0.3);margin:0 0.5rem">·</span>
+    <span class="ticker-item">Burger 🍔</span><span style="color:rgba(255,255,255,0.3);margin:0 0.5rem">·</span>
+    <span class="ticker-item">Pizza 🍕</span><span style="color:rgba(255,255,255,0.3);margin:0 0.5rem">·</span>
+    <span class="ticker-item">Frites Maison 🍟</span><span style="color:rgba(255,255,255,0.3);margin:0 0.5rem">·</span>
+    <span class="ticker-item">Drive & Livraison</span><span style="color:rgba(255,255,255,0.3);margin:0 0.5rem">·</span>
+  </div>
+</div>
+
+<section class="specialties" id="specialites">
+  <div class="container">
+    <div class="spec-intro">
+      <p class="section-label">Nos spécialités</p>
+      <h2 class="section-title">Tout préparé devant vous</h2>
+      <p>Cuisine ouverte, produits frais, service rapide et souriant. Bienvenue chez The Best Food, Pontivy.</p>
+    </div>
+    <div class="spec-grid">
+      <div class="spec-card">
+        <div class="spec-icon">🌮</div>
+        <div class="spec-name">Tacos</div>
+        <div class="spec-desc">1, 2 ou 3 viandes au choix, frites maison intégrées, fromage fondu et sauce. Le plat signature de la maison.</div>
+        <div class="spec-tag">⭐ Best-seller</div>
+      </div>
+      <div class="spec-card">
+        <div class="spec-icon">🫓</div>
+        <div class="spec-name">Cheese Naan</div>
+        <div class="spec-desc">Préparé devant vos yeux, croustillant et fondant. Nos clients en raffolent — c'est ce qui fait notre réputation.</div>
+        <div class="spec-tag">⭐ Recommandé</div>
+      </div>
+      <div class="spec-card">
+        <div class="spec-icon">🥙</div>
+        <div class="spec-name">Kebab</div>
+        <div class="spec-desc">Viande tendre marinée, légumes frais, sauce maison. Une recette authentique qui fait revenir nos habitués.</div>
+        <div class="spec-tag">🔥 Populaire</div>
+      </div>
+      <div class="spec-card">
+        <div class="spec-icon">🍕</div>
+        <div class="spec-name">Pizzas & Burgers</div>
+        <div class="spec-desc">Des pizzas généreuses et des burgers maison pour tous les goûts. Aussi bons sur place qu'à emporter.</div>
+        <div class="spec-tag">À découvrir</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="menu-section" id="menu">
+  <div class="container">
+    <div class="menu-header">
+      <div>
+        <p class="section-label">Notre carte</p>
+        <h2 class="section-title">Ce qu'on vous prépare</h2>
+      </div>
+      <div class="menu-tabs">
+        <button class="tab active" onclick="showTab('tacos',this)">Tacos</button>
+        <button class="tab" onclick="showTab('kebabs',this)">Kebabs</button>
+        <button class="tab" onclick="showTab('extras',this)">Extras</button>
+      </div>
+    </div>
+
+    <div id="tacos" class="menu-panel active">
+      <div class="menu-item">
+        <div class="mbadge pop">⭐ Best-seller</div>
+        <div class="menu-name">Tacos 1 Viande</div>
+        <div class="menu-desc">Galette de blé, viande au choix, frites maison intégrées, fromage fondu et sauce. Le classique indémodable.</div>
+        <div class="menu-footer"><span class="menu-price">~7€</span><span class="menu-note">frites incluses</span></div>
+      </div>
+      <div class="menu-item">
+        <div class="mbadge">Généreux</div>
+        <div class="menu-name">Tacos 2 Viandes</div>
+        <div class="menu-desc">Double portion de viandes, frites maison, fromage fondu et sauce de votre choix. Pour les grands appétits.</div>
+        <div class="menu-footer"><span class="menu-price">~9€</span><span class="menu-note">frites incluses</span></div>
+      </div>
+      <div class="menu-item">
+        <div class="mbadge">Maxi</div>
+        <div class="menu-name">Tacos 3 Viandes</div>
+        <div class="menu-desc">Le grand format — trois viandes, frites maison, fromage coulant et sauce. À partager… ou pas !</div>
+        <div class="menu-footer"><span class="menu-price">~11€</span><span class="menu-note">frites incluses</span></div>
+      </div>
+    </div>
+
+    <div id="kebabs" class="menu-panel">
+      <div class="menu-item">
+        <div class="mbadge">Classique</div>
+        <div class="menu-name">Kebab Pita</div>
+        <div class="menu-desc">Pain pita, viande marinée tranchée, salade, tomates, oignons et sauce au choix.</div>
+        <div class="menu-footer"><span class="menu-price">~8€</span></div>
+      </div>
+      <div class="menu-item">
+        <div class="mbadge pop">⭐ Recommandé</div>
+        <div class="menu-name">Cheese Naan Kebab</div>
+        <div class="menu-desc">Naan fait maison, viande kebab généreuse, fromage fondu, légumes frais et sauce. Un incontournable.</div>
+        <div class="menu-footer"><span class="menu-price">~9€</span></div>
+      </div>
+      <div class="menu-item">
+        <div class="mbadge">Assiette</div>
+        <div class="menu-name">Assiette Kebab</div>
+        <div class="menu-desc">Grande assiette de viande avec frites maison, salade et sauce. Le repas complet.</div>
+        <div class="menu-footer"><span class="menu-price">~12€</span></div>
+      </div>
+    </div>
+
+    <div id="extras" class="menu-panel">
+      <div class="menu-item">
+        <div class="mbadge pop">Incontournable</div>
+        <div class="menu-name">Frites Maison</div>
+        <div class="menu-desc">Fraîchement coupées et frites à la commande. Croustillantes dehors, fondantes dedans.</div>
+        <div class="menu-footer"><span class="menu-price">~3€</span></div>
+      </div>
+      <div class="menu-item">
+        <div class="mbadge">Pizza</div>
+        <div class="menu-name">Pizza du Moment</div>
+        <div class="menu-desc">Pâte fraîche et garnitures généreuses. Demandez la sélection du jour au comptoir.</div>
+        <div class="menu-footer"><span class="menu-price">dès 10€</span></div>
+      </div>
+      <div class="menu-item">
+        <div class="mbadge">Burger</div>
+        <div class="menu-name">Burger Maison</div>
+        <div class="menu-desc">Pain brioché, steak haché, cheddar, salade, tomate et sauce maison. Simple et efficace.</div>
+        <div class="menu-footer"><span class="menu-price">dès 8€</span></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="reviews" id="avis">
+  <div class="container">
+    <div class="reviews-header">
+      <div>
+        <p class="section-label">Avis Google</p>
+        <h2 class="section-title">Ce que disent nos clients</h2>
+      </div>
+      <div class="rating-block">
+        <div class="rating-num">4,4</div>
+        <div class="rating-stars">★★★★★</div>
+        <div class="rating-sub">196 avis Google · Signalé par 88 personnes</div>
+      </div>
+    </div>
+    <div class="reviews-grid">
+      <div class="review-card">
+        <div class="review-top">
+          <div class="avatar">AJ</div>
+          <div><div class="review-name">Amandine JAN</div><div class="review-date">il y a 2 mois</div></div>
+        </div>
+        <div class="review-stars">★★★★★</div>
+        <p class="review-text">« Personnel et patron très gentils et souriants. On a été bien reçus en famille, très bonne cuisine. Servis rapidement. Je recommande vivement ! »</p>
+      </div>
+      <div class="review-card">
+        <div class="review-top">
+          <div class="avatar">MK</div>
+          <div><div class="review-name">Mayssa Karkoud</div><div class="review-date">il y a 2 mois</div></div>
+        </div>
+        <div class="review-stars">★★★★★</div>
+        <p class="review-text">« Endroit très propre, équipe chaleureuse. Les tacos, le cheese naan et les pizzas sont vraiment excellents. Je recommande vivement ✨ »</p>
+      </div>
+      <div class="review-card">
+        <div class="review-top">
+          <div class="avatar yellow">JM</div>
+          <div><div class="review-name">Local Guide</div><div class="review-date">184 avis · 1209 photos</div></div>
+        </div>
+        <div class="review-stars">★★★★★</div>
+        <p class="review-text">« Service appréciable et qualitatif. Locaux propres avec visibilité sur la cuisine. Les naans préparés devant vous sont excellents — c'est ce qui fait la différence ! »</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="infos" id="infos">
+  <div class="container">
+    <p class="section-label">Infos pratiques</p>
+    <h2 class="section-title" style="margin-bottom:3rem">Nous trouver</h2>
+    <div class="infos-grid">
+      <div>
+        <div class="info-block">
+          <div class="info-label">Horaires</div>
+          <div class="info-row"><span class="info-day">Lundi</span><span class="info-time closed">Fermé</span></div>
+          <div class="info-row"><span class="info-day">Mardi — Jeudi</span><span class="info-time">12h00 – 14h30 · 18h30 – 22h00</span></div>
+          <div class="info-row"><span class="info-day">Vendredi — Samedi</span><span class="info-time">12h00 – 14h30 · 18h30 – 22h30</span></div>
+          <div class="info-row"><span class="info-day">Dimanche</span><span class="info-time">12h00 – 14h30</span></div>
+        </div>
+        <div class="info-block">
+          <div class="info-label">Services</div>
+          <div class="info-row"><span class="info-day">🪑 Repas sur place</span><span class="info-time ok">✓ Disponible</span></div>
+          <div class="info-row"><span class="info-day">🚗 Service de drive</span><span class="info-time ok">✓ Disponible</span></div>
+          <div class="info-row"><span class="info-day">🛵 Livraison sans contact</span><span class="info-time ok">✓ Disponible</span></div>
+          <div class="info-row"><span class="info-day">🅿️ Parking</span><span class="info-time ok">✓ Accessible</span></div>
+        </div>
+        <div class="info-block">
+          <div class="info-label">Contact</div>
+          <a href="tel:0297272271" class="contact-link">📞 02 97 27 22 71</a>
+          <a href="https://maps.google.com/?q=48+Rue+du+Général+de+Gaulle+56300+Pontivy" target="_blank" class="contact-link">📍 48 Rue du Général de Gaulle, 56300 Pontivy</a>
+        </div>
+      </div>
+      <div class="map-box">
+        <div class="map-icon">📍</div>
+        <div class="map-address">48 Rue du Général de Gaulle<br>56300 Pontivy</div>
+        <div class="map-sub">Parking accessible · Facile d'accès · Drive disponible</div>
+        <a href="https://maps.google.com/?q=48+Rue+du+Général+de+Gaulle+56300+Pontivy" target="_blank" class="map-btn">Ouvrir Google Maps →</a>
+      </div>
+    </div>
+  </div>
+</section>
+
+<footer>
+  <div class="container">
+    <div class="footer-inner">
+      <div class="footer-logo">The <span>Best</span> Food</div>
+      <ul class="footer-links">
+        <li><a href="#specialites">Spécialités</a></li>
+        <li><a href="#menu">Menu</a></li>
+        <li><a href="#avis">Avis</a></li>
+        <li><a href="#infos">Infos</a></li>
+      </ul>
+    </div>
+    <div class="footer-bottom">
+      <span>© 2024 The Best Food · 48 Rue du Général de Gaulle, 56300 Pontivy · 02 97 27 22 71</span>
+      <span>★ 4,4 / 5 · 196 avis Google</span>
+    </div>
+  </div>
+</footer>
+
+<script>
+function showTab(id, btn) {
+  document.querySelectorAll('.menu-panel').forEach(p => p.classList.remove('active'));
+  document.querySelectorAll('.tab').forEach(t => t.classList.remove('active'));
+  document.getElementById(id).classList.add('active');
+  btn.classList.add('active');
+}
+</script>
+</body>
+</html>
